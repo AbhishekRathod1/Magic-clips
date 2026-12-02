@@ -142,6 +142,14 @@ This site uses section anchors and query parameters, so it needs no client route
 
 The GitHub workflow in `.github/workflows/build.yml` runs `npm ci`, the production build, and production asset checks on pushes and pull requests. It checks the source without publishing anything or requiring Cloudflare credentials.
 
+## Deploy to Vercel
+
+Import [this repository](https://github.com/AbhishekRathod1/Magic-clips) in Vercel, select the Vite framework, and deploy the `main` branch. `vercel.json` configures the build, `dist` output directory, and security/cache headers. No backend or paid add-on is required.
+
+For command-line deployment, run `npx vercel login`, then `npx vercel --prod` from the project root. The local `.vercel/` link is excluded from Git; `.vercelignore` excludes environment files and local QA artifacts from uploads.
+
+Set `VITE_WHATSAPP_NUMBER` in Vercel's production environment to your international business number (digits only). The checked-in `.env.example` is a template and is not loaded by production builds. Set `VITE_SITE_URL` for a custom domain; otherwise the build uses Vercel's `VERCEL_PROJECT_PRODUCTION_URL` for canonical metadata and the sitemap. Rebuild after changing build environment variables.
+
 ## SEO and social sharing
 
 The required page title is **magic_clips.ai | AI Videos, Invitations & Creative Photo Editing**. `scripts/seo.mjs` injects the title, description, Open Graph, and Twitter card metadata into the built HTML, so crawlers do not need JavaScript to read them. Changing `siteConfig.js` requires a rebuild. Site content remains a client-rendered React application; this is not server rendering or pre-rendered portfolio content.

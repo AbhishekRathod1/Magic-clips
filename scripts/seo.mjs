@@ -1,7 +1,8 @@
 import { siteConfig } from '../src/config/siteConfig.js';
 
 export function getSiteOrigin(env = {}) {
-  const input = env.VITE_SITE_URL || siteConfig.siteUrl || env.CF_PAGES_URL || '';
+  const vercelOrigin = env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${env.VERCEL_PROJECT_PRODUCTION_URL}` : '';
+  const input = env.VITE_SITE_URL || siteConfig.siteUrl || env.CF_PAGES_URL || vercelOrigin;
   if (!input) return '';
   const url = new URL(input);
   if (!['http:', 'https:'].includes(url.protocol)) throw new Error('Site URL must use http or https.');

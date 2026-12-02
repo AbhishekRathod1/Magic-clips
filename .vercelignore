@@ -1,0 +1,7 @@
+.git
+.qa
+.env
+.env.*
+node_modules
+dist
+.wrangler
