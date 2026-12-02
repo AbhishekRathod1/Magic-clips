@@ -1,0 +1,31 @@
+{
+  "name": "magic-clips-ai",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "images:portfolio": "node scripts/generate-portfolio-images.mjs",
+    "images:social": "node scripts/generate-social-assets.mjs",
+    "image:optimize": "node scripts/optimize-image.mjs",
+    "check:production": "node scripts/verify-production.mjs"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "dependencies": {
+    "framer-motion": "^12.23.0",
+    "lucide-react": "^0.468.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.1.0",
+    "@vitejs/plugin-react": "^5.1.0",
+    "sharp": "^0.35.6",
+    "tailwindcss": "^4.1.0",
+    "vite": "^7.2.0"
+  }
+}

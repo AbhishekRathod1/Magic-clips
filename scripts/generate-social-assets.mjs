@@ -1,0 +1,13 @@
+import sharp from 'sharp';
+import { mkdir, readFile } from 'node:fs/promises';
+import { fileURLToPath } from 'node:url';
+import { siteConfig } from '../src/config/siteConfig.js';
+const root = new URL('../public/', import.meta.url);
+await mkdir(new URL('images/', root), { recursive: true });
+const escape = (text) => text.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630"><defs><linearGradient id="wash"><stop stop-color="#fff"/><stop offset="1" stop-color="#f1e9fa"/></linearGradient></defs><rect width="1200" height="630" fill="url(#wash)"/><circle cx="1080" cy="540" r="260" fill="#f8dff0" opacity=".65"/><rect x="65" y="65" width="1070" height="500" rx="28" fill="none" stroke="#8054c7" opacity=".2"/><rect x="100" y="105" width="48" height="48" rx="14" fill="#8054c7"/><path d="m124 113 7 16 13 0-12 10-8 12-7-17-13-5 14-4Z" fill="#fff"/><text x="167" y="138" font-family="Arial,sans-serif" font-size="30" font-weight="700" fill="#24202d">${escape(siteConfig.brandName)}</text><text x="100" y="285" font-family="Georgia,serif" font-size="83" fill="#24202d">Your Moments.</text><text x="100" y="388" font-family="Georgia,serif" font-size="83" font-style="italic" fill="#8054c7">Our Magic.</text><text x="103" y="465" font-family="Arial,sans-serif" font-size="23" fill="#706979">AI videos · Invitations · Creative photo editing</text><path d="M970 180v170m-85-85h170m-145-60 120 120m0-120-120 120" stroke="#8054c7" stroke-width="2" opacity=".3"/><circle cx="970" cy="265" r="31" fill="#8054c7" opacity=".15"/></svg>`;
+await sharp(Buffer.from(svg)).jpeg({ quality: 86, mozjpeg: true }).toFile(fileURLToPath(new URL('images/social-share.jpg', root)));
+const icon = await readFile(new URL('favicon.svg', root));
+await sharp(icon).resize(32, 32).png().toFile(fileURLToPath(new URL('favicon-32.png', root)));
+await sharp(icon).resize(180, 180).png().toFile(fileURLToPath(new URL('apple-touch-icon.png', root)));
+console.log('Created a 1200×630 social-sharing placeholder and PNG favicon variants.');
