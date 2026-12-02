@@ -4,7 +4,7 @@ A premium creative portfolio built with React, Vite, JavaScript, Tailwind CSS v4
 
 Source repository: [AbhishekRathod1/Magic-clips](https://github.com/AbhishekRathod1/Magic-clips).
 
-**Status:** prepared and verified locally; not deployed by this setup. The site contains seven supplied photo designs and three uploaded videos: Dhanvika and Samanvitha Sri birthday invitations, plus a first-anniversary greeting for Vishweswaran and Arthy. Videos play on the website, with optional Instagram reel links below them. Decorative sample artwork, the temporary WhatsApp number, and the sharing-image placeholder remain configurable. See [the content inventory](docs/portfolio-content.md).
+**Status:** deployed to [magic-clips.vercel.app](https://magic-clips.vercel.app) on Vercel. The site contains seven supplied photo designs and three uploaded videos: Dhanvika and Samanvitha Sri birthday invitations, plus a first-anniversary greeting for Vishweswaran and Arthy. Videos play on the website, with optional Instagram reel links below them. The business WhatsApp number is configured in Vercel; decorative sample artwork and the sharing-image placeholder remain configurable. See [the content inventory](docs/portfolio-content.md).
 
 ## 1. Install dependencies
 
@@ -143,6 +143,8 @@ This site uses section anchors and query parameters, so it needs no client route
 The GitHub workflow in `.github/workflows/build.yml` runs `npm ci`, the production build, and production asset checks on pushes and pull requests. It checks the source without publishing anything or requiring Cloudflare credentials.
 
 ## Deploy to Vercel
+
+Live production site: **https://magic-clips.vercel.app**. Vercel project `magic-clips` is connected to this GitHub repository. Production and preview builds have the configured business WhatsApp number stored in Vercel's environment settings.
 
 Import [this repository](https://github.com/AbhishekRathod1/Magic-clips) in Vercel, select the Vite framework, and deploy the `main` branch. `vercel.json` configures the build, `dist` output directory, and security/cache headers. No backend or paid add-on is required.
 
